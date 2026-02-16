@@ -1,0 +1,28 @@
+<h1>Add Player</h1>
+
+<%= form_with model: @player do |f| %>
+
+  <% if @player.errors.any? %>
+    <div>
+      <h3><%= pluralize(@player.errors.count, "error") %> prevented saving:</h3>
+      <ul>
+        <% @player.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :name %>
+    <%= f.text_field :name %>
+  </div>
+
+  <br>
+
+  <%= f.submit "Create Player" %>
+
+<% end %>
+
+<br>
+<%= link_to "Back", players_path %>
